@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: orchestration
+
+camunda:
+  client:
+    mode: self-managed
+    prefer-rest-over-grpc: false
+    auth:
+      method: oidc
+      client-id: orchestration
+      client-secret: secret
+      token-url: http://localhost:18080/auth/realms/camunda-platform/protocol/openid-connect/token
+      audience: orchestration-api
+    grpc-address: http://localhost:26500
+    rest-address: http://localhost:8080

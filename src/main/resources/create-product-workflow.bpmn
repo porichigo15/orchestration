@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0fioy8b" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.42.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="Process_0byx5zj" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_1ym8gft</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1ym8gft" sourceRef="StartEvent_1" targetRef="Activity_0ooc3z0" />
+    <bpmn:endEvent id="Event_084a5zq">
+      <bpmn:incoming>Flow_0hnd0b7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_0ooc3z0" name="Create product 1">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="create-product-1" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ym8gft</bpmn:incoming>
+      <bpmn:outgoing>Flow_1dx7tnt</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1dx7tnt" sourceRef="Activity_0ooc3z0" targetRef="Activity_01k3ipk" />
+    <bpmn:serviceTask id="Activity_01k3ipk" name="Create product 2">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="create-product-2" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1dx7tnt</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hnd0b7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0hnd0b7" sourceRef="Activity_01k3ipk" targetRef="Event_084a5zq" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_0byx5zj">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_084a5zq_di" bpmnElement="Event_084a5zq">
+        <dc:Bounds x="572" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ooc3z0_di" bpmnElement="Activity_0ooc3z0">
+        <dc:Bounds x="260" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_01k3ipk_di" bpmnElement="Activity_01k3ipk">
+        <dc:Bounds x="420" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1ym8gft_di" bpmnElement="Flow_1ym8gft">
+        <di:waypoint x="188" y="120" />
+        <di:waypoint x="260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1dx7tnt_di" bpmnElement="Flow_1dx7tnt">
+        <di:waypoint x="360" y="120" />
+        <di:waypoint x="420" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0hnd0b7_di" bpmnElement="Flow_0hnd0b7">
+        <di:waypoint x="520" y="120" />
+        <di:waypoint x="572" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
